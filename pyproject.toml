@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "launchfoley-director"
+version = "0.1.0"
+description = "Frame-accurate sound spotting, SFX placement, and FCPXML timeline generator for launch videos and 60fps UI motion reels."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Trillion X Pursuits" }]
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+]
+
+[project.optional-dependencies]
+mlx = ["mlx-lm>=0.30"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+launchfoley-spot = "spot:main"
